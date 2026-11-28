@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMOBI-Calib 이론 실습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+:root{--bg:#0b1118;--panel:#121b26;--line:#22303f;--fg:#e6edf5;--muted:#8a9bb0;--sky:#1e9bd7;--navy:#002b68;--warn:#e8b84a;
+  --f-ui:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -10%,#13202d,var(--bg) 60%) fixed,var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:14px;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:2px 4px}
+.brand{font-weight:700;font-size:17px;letter-spacing:.01em}.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:none;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap}
+.links a:hover{color:var(--fg);border-color:var(--sky)}.links a[aria-current="page"]{color:#fff;background:var(--sky);border-color:var(--sky)}
+.hero{margin:44px 4px 28px;max-width:760px}
+.hero .k{font:500 12px var(--f-mono);color:var(--sky);letter-spacing:.12em}
+.hero h1{font-size:34px;line-height:1.25;margin:8px 0 12px;letter-spacing:-.01em}
+.hero p{color:var(--muted);font-size:15px;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:n}
+a.card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s;min-height:190px;position:relative}
+a.card:hover{border-color:var(--sky);transform:translateY(-2px)}
+a.card:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.num{font:600 12px var(--f-mono);color:var(--muted)}
+.tag{font-size:11.5px;color:#cfe9f7;background:rgba(30,155,215,.14);border:1px solid rgba(30,155,215,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+a.card h2{margin:0;font-size:19px;line-height:1.3}
+a.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6;flex:1}
+.go{font-size:12.5px;color:var(--sky);font-weight:600}
+a.card.new .tag{color:#2a1d00;background:var(--warn);border-color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 4px 18px;font-size:12.5px;color:var(--muted)}
+.flow span{border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--fg)}
+.flow i{font-style:normal;color:var(--muted)}
+footer{margin:28px 4px 0;font-size:12px;color:var(--muted);line-height:1.6}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.hero{margin:28px 2px 20px}.hero h1{font-size:26px}a.card{min-height:0}.links a{padding:5px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hrow">
+    <div class="brand">SMOBI-Calib 이론 실습<small>센서 캘리브레이션 교육 자료 · 브라우저 시뮬레이터</small></div>
+    <nav class="links" aria-label="페이지"><a href="./index.html" aria-current="page">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./register.html">정합</a><a href="./windshield.html">앞유리</a></nav>
+  </header>
+  <section class="hero">
+    <div class="k">THEORY LAB</div>
+    <h1>SMOBI-Calib 이론 실습</h1>
+    <p>교육 슬라이드의 이론을 직접 만져 보는 시뮬레이터 모음입니다. 위에서부터 순서대로 보면 카메라·LiDAR 파라미터의 의미 → 알고리즘 비교 → 파이프라인 단계(① ROI, ② RANSAC, 정합) → 앞유리 영향 검토까지 이어집니다. 설치 없이 브라우저에서 바로 동작하며, 휴대폰에서도 볼 수 있습니다.</p>
+  </section>
+  <div class="flow" aria-label="권장 순서"><span>기초</span><i>→</i><span>알고리즘</span><i>→</i><span>① ROI</span><i>→</i><span>② RANSAC</span><i>→</i><span>정합</span><i>→</i><span>앞유리</span></div>
+  <div class="grid">
+    <a class="card" href="./basics.html"><div class="top"><span class="num">01</span><span class="tag">슬라이드 · 캘리브레이션 기초</span></div><h2>기초 체험</h2><p>내부 파라미터 K·왜곡 D·외부 파라미터 [R|t]를 슬라이더로 틀어 보고, LiDAR 점이 영상에서 어떻게 어긋나는지 확인합니다.</p><span class="go">열기 →</span></a>
+    <a class="card" href="./algos.html"><div class="top"><span class="num">02</span><span class="tag">슬라이드 · 알고리즘 비교</span></div><h2>알고리즘 비교</h2><p>같은 가상 환경에서 타깃 기반 LiDAR–카메라 캘리브레이션 4가지 방법의 특징 추출과 외부 파라미터 오차를 나란히 비교합니다.</p><span class="go">열기 →</span></a>
+    <a class="card" href="./roi.html"><div class="top"><span class="num">03</span><span class="tag">슬라이드 · 파이프라인 ① ROI</span></div><h2>① ROI 자르기</h2><p>FAST-Calib 1단계 — 상자 밖의 점을 버리고 캘판 주변 점만 남기는 Pass-through 필터를 직접 조절해 봅니다.</p><span class="go">열기 →</span></a>
+    <a class="card" href="./ransac.html"><div class="top"><span class="num">04</span><span class="tag">슬라이드 · 파이프라인 ② RANSAC</span></div><h2>② RANSAC 평면 찾기</h2><p>FAST-Calib 2단계 — 무작위로 뽑고, 모델을 만들고, 가까운 점을 세는 RANSAC 반복을 한 단계씩 따라가 봅니다.</p><span class="go">열기 →</span></a>
+    <a class="card" href="./register.html"><div class="top"><span class="num">05</span><span class="tag">슬라이드 · 정합 (Kabsch)</span></div><h2>정합 (Kabsch)</h2><p>대응점 쌍으로 회전·이동을 한 번에 구하는 Kabsch/SVD 정합을 단계별로 따라갑니다.</p><span class="go">열기 →</span></a>
+    <a class="card new" href="./windshield.html"><div class="top"><span class="num">06</span><span class="tag">슬라이드 · 앞유리 영향</span></div><h2>앞유리(Windshield) 가상 실험</h2><p>기울어진 유리의 굴절 변위를 계산하고, 유리 너머 캘리브레이션이 얼마나 흡수하는지·남은 잔차가 재캘리브레이션 흔들림보다 작은지 봅니다.</p><span class="go">열기 →</span></a>
+  </div>
+  <footer>모든 시뮬레이션은 교육용 합성 데이터와 단순화한 모델을 사용합니다. 실제 장비 수치와는 다를 수 있습니다.</footer>
+</div>
+</body>
+</html>
