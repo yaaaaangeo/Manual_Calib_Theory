@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-of
 </style></head><body>
 <div class="app">
   <header><div class="hrow"><div class="brand">① ROI 자르기 (Pass-through 필터)<small>FAST-Calib 1단계 · 상자 밖의 점을 버리고 보드 주변만 남기기</small></div>
-    <nav class="links" aria-label="페이지"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html" aria-current="page">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./register.html">정합</a><a href="./windshield.html">앞유리</a></nav></div></header>
+    <nav class="links" aria-label="페이지"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html" aria-current="page">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./edge.html">③ 테두리</a><a href="./register.html">정합</a><a href="./windshield.html">앞유리</a></nav></div></header>
   <main>
     <div class="stage" id="stage">
       <canvas id="cv" aria-label="캘리브레이션 룸 점군과 ROI 상자"></canvas>
@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-of
       <div class="view"><button id="v-persp">비스듬히</button><button id="v-top">위에서</button><button id="v-front">LiDAR 시점</button></div>
     </div>
     <aside>
-      <section><h2>어떻게 보나요</h2>
+      <section><h2>사용법</h2>
         <p class="how">LiDAR는 방 전체(바닥·벽·의자)를 찍습니다. <b>상자(ROI) 안의 점만 남기고</b> 나머지는 버려야 다음 단계 RANSAC이 <b>보드 평면</b>을 찾습니다. 슬라이더나 상자의 흰 손잡이로 범위를 바꾸고, 아래 경고를 확인하세요.</p></section>
       <section style="display:grid;gap:6px"><h2>프리셋</h2>
         <div class="seg" id="presets"><button data-p="wide">너무 넓게</button><button data-p="good" aria-pressed="true">적당히</button><button data-p="narrow">너무 좁게 (보드 잘림)</button></div></section>

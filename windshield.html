@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-of
 <div class="app">
   <header class="hrow">
     <div class="brand">앞유리(Windshield) 가상 실험<small>기울어진 유리판 굴절 → 영상 변위 → 유리 너머로 캘리브레이션하면 얼마나 흡수되나</small></div>
-    <nav class="links" aria-label="페이지"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./register.html">정합</a><a href="./windshield.html" aria-current="page">앞유리</a></nav>
+    <nav class="links" aria-label="페이지"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./edge.html">③ 테두리</a><a href="./register.html">정합</a><a href="./windshield.html" aria-current="page">앞유리</a></nav>
   </header>
   <main>
     <div class="col fld">
@@ -107,7 +107,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-of
       </section>
     </div>
     <aside>
-      <p class="how"><b>어떻게 보나요</b> — 카메라(960×540, 핀홀) 앞 5 cm에 기울어진 유리를 두고, 픽셀마다 광선을 <b>스넬 법칙</b>으로 유리 안·밖 두 면에서 꺾어 장면점이 영상에서 얼마나 밀리는지 계산합니다(①). 그다음 그 밀린 영상으로 캘판 캘리브레이션을 하면 초점·주점·왜곡·자세가 변위 대부분을 삼키고, 남는 것(②)이 진짜 앞유리 오차입니다. 결론 배너는 이 잔차를 세션 간 재캘리브레이션 차이(0.030°)와 비교합니다.</p>
+      <p class="how"><b>사용법</b> — 카메라(960×540, 핀홀) 앞 5 cm에 기울어진 유리를 두고, 픽셀마다 광선을 <b>스넬 법칙</b>으로 유리 안·밖 두 면에서 꺾어 장면점이 영상에서 얼마나 밀리는지 계산합니다(①). 그다음 그 밀린 영상으로 캘판 캘리브레이션을 하면 초점·주점·왜곡·자세가 변위 대부분을 삼키고, 남는 것(②)이 진짜 앞유리 오차입니다. 결론 배너는 이 잔차를 세션 간 재캘리브레이션 차이(0.030°)와 비교합니다.</p>
       <canvas id="side" width="600" height="300" aria-label="옆에서 본 카메라와 유리, 굴절 광선(두께·곡률 과장)"></canvas>
       <div class="grp">유리</div>
       <div class="sz"><span>두께 t</span><input type="range" id="t" min="3" max="8" step="0.5" value="5"><output id="ot"></output></div>

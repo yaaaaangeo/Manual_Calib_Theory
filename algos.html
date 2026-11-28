@@ -76,7 +76,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 <div class="app">
   <header class="hrow">
     <div class="brand">LiDAR–카메라 캘리브레이션 알고리즘 비교 (시뮬레이션)<small>같은 가상 환경에서 4가지 타깃 기반 방법의 특징 추출 → 외부 파라미터 추정 오차 비교</small></div>
-    <nav class="links" aria-label="시뮬레이터 목록"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html" aria-current="page">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./register.html">정합</a><a href="./windshield.html">앞유리</a></nav>
+    <nav class="links" aria-label="시뮬레이터 목록"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html" aria-current="page">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./edge.html">③ 테두리</a><a href="./register.html">정합</a><a href="./windshield.html">앞유리</a></nav>
   </header>
   <main>
     <div class="left">
@@ -89,7 +89,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
     </div>
     <aside>
       <div class="disc">단순화한 시뮬레이션 — 논문 수치 재현이 아님</div>
-      <p class="how"><b>어떻게 보나요</b> — 각 카드의 그림은 첫 번째 보드를 보드 좌표로 편 것입니다. 회색 점 = 보드에 맞은 LiDAR 점, <b>색 점</b> = 그 방법이 특징으로 쓴 점, <b>×</b> = 추정 특징(모서리·코너·구멍 중심), 흰 원 = 정답. 특징들을 카메라 쪽 대응점과 맞춰(Kabsch/SVD) 외부 파라미터를 구하고, 정답과의 회전·이동 오차를 보여줍니다.</p>
+      <p class="how"><b>사용법</b> — 각 카드의 그림은 첫 번째 보드를 보드 좌표로 편 것입니다. 회색 점 = 보드에 맞은 LiDAR 점, <b>색 점</b> = 그 방법이 특징으로 쓴 점, <b>×</b> = 추정 특징(모서리·코너·구멍 중심), 흰 원 = 정답. 특징들을 카메라 쪽 대응점과 맞춰(Kabsch/SVD) 외부 파라미터를 구하고, 정답과의 회전·이동 오차를 보여줍니다.</p>
       <div class="lbl">LiDAR 종류</div>
       <div class="seg" id="lidar" role="group" aria-label="LiDAR 종류"></div>
       <div class="lbl">환경</div>

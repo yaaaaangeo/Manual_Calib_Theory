@@ -58,7 +58,7 @@ details[open] summary{margin-bottom:6px}
 </style></head><body>
 <div class="app">
   <header><div class="hrow"><div class="brand">정합 (Kabsch / SVD) 쉽게 보기<small>LiDAR가 본 구멍 중심과 카메라가 본 구멍 중심을 겹치는 회전 R · 이동 t 구하기</small></div>
-    <nav class="links" aria-label="페이지"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./register.html" aria-current="page">정합</a><a href="./windshield.html">앞유리</a></nav></div></header>
+    <nav class="links" aria-label="페이지"><a href="./index.html">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./edge.html">③ 테두리</a><a href="./register.html" aria-current="page">정합</a><a href="./windshield.html">앞유리</a></nav></div></header>
   <main>
     <div class="stage" id="stage">
       <canvas id="cv" aria-label="두 점 집합과 정합 과정"></canvas>
@@ -66,7 +66,7 @@ details[open] summary{margin-bottom:6px}
       <div class="legend" id="legend"></div>
     </div>
     <aside>
-      <section><h2>어떻게 보나요</h2>
+      <section><h2>사용법</h2>
         <p class="how"><b>하늘색 원</b> = LiDAR가 찾은 구멍 중심, <b>남색 네모</b> = 카메라가 찾은 같은 구멍. 아래 <b>다음 ▶</b>으로 한 단계씩 넘기면 그림과 설명이 함께 바뀝니다. 그림은 드래그로 돌려 볼 수 있습니다 (계산은 모두 3D).</p></section>
       <div class="nav"><button class="btn" id="b-prev">◀ 이전</button><button class="btn pri" id="b-next">다음 ▶</button><button class="btn" id="b-icp" aria-pressed="false">ICP와 비교</button></div>
       <div class="explain" id="explain" aria-live="polite"></div>

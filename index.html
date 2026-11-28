@@ -44,21 +44,22 @@ footer{margin:28px 4px 0;font-size:12px;color:var(--muted);line-height:1.6}
 <div class="wrap">
   <header class="hrow">
     <div class="brand">SMOBI-Calib 이론 실습<small>센서 캘리브레이션 교육 자료 · 브라우저 시뮬레이터</small></div>
-    <nav class="links" aria-label="페이지"><a href="./index.html" aria-current="page">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./register.html">정합</a><a href="./windshield.html">앞유리</a></nav>
+    <nav class="links" aria-label="페이지"><a href="./index.html" aria-current="page">이론 실습 홈</a><a href="./basics.html">기초 체험</a><a href="./algos.html">알고리즘 비교</a><a href="./roi.html">① ROI</a><a href="./ransac.html">② RANSAC</a><a href="./edge.html">③ 테두리</a><a href="./register.html">정합</a><a href="./windshield.html">앞유리</a></nav>
   </header>
   <section class="hero">
     <div class="k">THEORY LAB</div>
     <h1>SMOBI-Calib 이론 실습</h1>
-    <p>교육 슬라이드의 이론을 직접 만져 보는 시뮬레이터 모음입니다. 위에서부터 순서대로 보면 카메라·LiDAR 파라미터의 의미 → 알고리즘 비교 → 파이프라인 단계(① ROI, ② RANSAC, 정합) → 앞유리 영향 검토까지 이어집니다. 설치 없이 브라우저에서 바로 동작하며, 휴대폰에서도 볼 수 있습니다.</p>
+    <p>교육 슬라이드의 이론을 직접 만져 보는 시뮬레이터 모음입니다. 위에서부터 순서대로 보면 카메라·LiDAR 파라미터의 의미 → 알고리즘 비교 → 파이프라인 단계(① ROI, ② RANSAC, ③ 테두리, 정합) → 앞유리 영향 검토까지 이어집니다. 설치 없이 브라우저에서 바로 동작하며, 휴대폰에서도 볼 수 있습니다.</p>
   </section>
-  <div class="flow" aria-label="권장 순서"><span>기초</span><i>→</i><span>알고리즘</span><i>→</i><span>① ROI</span><i>→</i><span>② RANSAC</span><i>→</i><span>정합</span><i>→</i><span>앞유리</span></div>
+  <div class="flow" aria-label="권장 순서"><span>기초</span><i>→</i><span>알고리즘</span><i>→</i><span>① ROI</span><i>→</i><span>② RANSAC</span><i>→</i><span>③ 테두리</span><i>→</i><span>정합</span><i>→</i><span>앞유리</span></div>
   <div class="grid">
     <a class="card" href="./basics.html"><div class="top"><span class="num">01</span><span class="tag">슬라이드 · 캘리브레이션 기초</span></div><h2>기초 체험</h2><p>내부 파라미터 K·왜곡 D·외부 파라미터 [R|t]를 슬라이더로 틀어 보고, LiDAR 점이 영상에서 어떻게 어긋나는지 확인합니다.</p><span class="go">열기 →</span></a>
     <a class="card" href="./algos.html"><div class="top"><span class="num">02</span><span class="tag">슬라이드 · 알고리즘 비교</span></div><h2>알고리즘 비교</h2><p>같은 가상 환경에서 타깃 기반 LiDAR–카메라 캘리브레이션 4가지 방법의 특징 추출과 외부 파라미터 오차를 나란히 비교합니다.</p><span class="go">열기 →</span></a>
     <a class="card" href="./roi.html"><div class="top"><span class="num">03</span><span class="tag">슬라이드 · 파이프라인 ① ROI</span></div><h2>① ROI 자르기</h2><p>FAST-Calib 1단계 — 상자 밖의 점을 버리고 캘판 주변 점만 남기는 Pass-through 필터를 직접 조절해 봅니다.</p><span class="go">열기 →</span></a>
     <a class="card" href="./ransac.html"><div class="top"><span class="num">04</span><span class="tag">슬라이드 · 파이프라인 ② RANSAC</span></div><h2>② RANSAC 평면 찾기</h2><p>FAST-Calib 2단계 — 무작위로 뽑고, 모델을 만들고, 가까운 점을 세는 RANSAC 반복을 한 단계씩 따라가 봅니다.</p><span class="go">열기 →</span></a>
-    <a class="card" href="./register.html"><div class="top"><span class="num">05</span><span class="tag">슬라이드 · 정합 (Kabsch)</span></div><h2>정합 (Kabsch)</h2><p>대응점 쌍으로 회전·이동을 한 번에 구하는 Kabsch/SVD 정합을 단계별로 따라갑니다.</p><span class="go">열기 →</span></a>
-    <a class="card new" href="./windshield.html"><div class="top"><span class="num">06</span><span class="tag">슬라이드 · 앞유리 영향</span></div><h2>앞유리(Windshield) 가상 실험</h2><p>기울어진 유리의 굴절 변위를 계산하고, 유리 너머 캘리브레이션이 얼마나 흡수하는지·남은 잔차가 재캘리브레이션 흔들림보다 작은지 봅니다.</p><span class="go">열기 →</span></a>
+    <a class="card new" href="./edge.html"><div class="top"><span class="num">05</span><span class="tag">슬라이드 · 파이프라인 ③ 테두리</span></div><h2>③ 테두리 점 찾기</h2><p>FAST-Calib 3단계 — 이웃 점들의 방향을 각도로 늘어놓고 가장 큰 빈틈(gap)이 θ보다 크면 테두리 점으로 판정합니다. 점을 눌러 직접 확인해 봅니다.</p><span class="go">열기 →</span></a>
+    <a class="card" href="./register.html"><div class="top"><span class="num">06</span><span class="tag">슬라이드 · 정합 (Kabsch)</span></div><h2>정합 (Kabsch)</h2><p>대응점 쌍으로 회전·이동을 한 번에 구하는 Kabsch/SVD 정합을 단계별로 따라갑니다.</p><span class="go">열기 →</span></a>
+    <a class="card" href="./windshield.html"><div class="top"><span class="num">07</span><span class="tag">슬라이드 · 앞유리 영향</span></div><h2>앞유리(Windshield) 가상 실험</h2><p>기울어진 유리의 굴절 변위를 계산하고, 유리 너머 캘리브레이션이 얼마나 흡수하는지·남은 잔차가 재캘리브레이션 흔들림보다 작은지 봅니다.</p><span class="go">열기 →</span></a>
   </div>
   <footer>모든 시뮬레이션은 교육용 합성 데이터와 단순화한 모델을 사용합니다. 실제 장비 수치와는 다를 수 있습니다.</footer>
 </div>
